@@ -141,3 +141,9 @@ erDiagram
     MEMBRE ||--o{ EMPRUNT : "Emprunteur"
     LIVRE ||--o{ EMPRUNT : "Concerner"
 ```
+
+Une association culturelle veut gérer ses livres. Un livre est caractérisé par un code ISBN unique, un titre et une année de parution. Chaque livre possède un éditeur (nom, adresse), sachant qu'un éditeur publie plusieurs livres mais qu'un livre n'a qu'un seul éditeur.
+
+L'association possède deux types de membres : les étudiants (nom, prénom, école) et les adultes (nom, prénom, profession). Tous les membres reçoivent un numéro de carte unique dès leur inscription.
+
+Un membre peut emprunter plusieurs livres. Pour chaque emprunt, l'administration note la date d'emprunt et la date de retour. Un même membre peut emprunter le même livre à des dates différentes.

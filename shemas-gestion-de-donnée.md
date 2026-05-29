@@ -69,3 +69,75 @@ erDiagram
     PROPRIETAIRE ||--o{ TRANSACTION : "Acheteur"
     VEHICULE ||--o{ TRANSACTION : "Concerner"
 ```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+```mermaid
+erDiagram
+    %% =========================================================
+    %% 1. DEFINITION DES ENTITES ET LEURS ATTRIBUTS
+    %% =========================================================
+    
+    MEMBRE {
+        int Num_Carte PK
+    }
+
+    ETUDIANT {
+        string Nom_Etudiant
+        string Prenom_Etudiant
+        string Ecole
+    }
+
+    ADULTE {
+        string Nom_Adulte
+        string Prenom_Adulte
+        string Profession
+    }
+
+    LIVRE {
+        string ISBN PK
+        string Titre
+        int Annee_Parution
+    }
+
+    EDITEUR {
+        string Nom_Editeur PK
+        string Adresse_Editeur
+    }
+
+    EMPRUNT {
+        date Date_Emprunt PK
+        date Date_Retour
+    }
+
+    %% =========================================================
+    %% 2. RELATIONS ET CARDINALITES (SYNTAXE FAULKNER)
+    %% =========================================================
+    
+    %% Un éditeur publie 0 à N livres, un livre a 1 et 1 seul éditeur
+    EDITEUR ||--o{ LIVRE : "PUBLIER"
+
+    %% Héritage de la Superclasse MEMBRE (Total et Exclusif)
+    MEMBRE ||--|| ETUDIANT : "Est un"
+    MEMBRE ||--|| ADULTE : "Est un"
+
+    %% Association Historique d'Emprunt (Ternaire ou Entité Associative)
+    MEMBRE ||--o{ EMPRUNT : "Emprunteur"
+    LIVRE ||--o{ EMPRUNT : "Concerner"
+```

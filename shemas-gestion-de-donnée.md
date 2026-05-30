@@ -147,3 +147,58 @@ Une association culturelle veut gérer ses livres. Un livre est caractérisé pa
 L'association possède deux types de membres : les étudiants (nom, prénom, école) et les adultes (nom, prénom, profession). Tous les membres reçoivent un numéro de carte unique dès leur inscription.
 
 Un membre peut emprunter plusieurs livres. Pour chaque emprunt, l'administration note la date d'emprunt et la date de retour. Un même membre peut emprunter le même livre à des dates différentes.
+
+
+
+
+
+
+```mermaid
+erDiagram
+    %% =========================================================
+    %% 1. ENCORES ET ATTRIBUTS
+    %% =========================================================
+    
+    CLIENT {
+        int Num_Client PK
+    }
+
+    ENTREPRISE {
+        string Nom_Societe
+        string Num_TVA
+    }
+
+    PARTICULIER {
+        string Nom
+        string Prenom
+        string Num_Registre_National
+    }
+
+    BOX {
+        int Num_Box PK
+        int Capacite_m3
+    }
+
+    LOCATION {
+        date Date_Debut PK
+        int Num_Client FK
+        int Num_Box FK
+        float Tarif_Mensuel
+    }
+
+    %% =========================================================
+    %% 2. RELATIONS ET CARDINALITES (METHODE FAULKNER)
+    %% =========================================================
+    
+    %% Héritage (Superclasse CLIENT vers ses 2 sous-classes)
+    CLIENT ||--|| ENTREPRISE : "Est un (Héritage)"
+    CLIENT ||--|| PARTICULIER : "Est un (Héritage)"
+
+    %% Liens vers la table associative LOCATION
+    %% Un client fait 0 à N locations, une location concerne 1 et 1 seul client (1,1)
+    CLIENT ||--o{ LOCATION : "Effectuer"
+
+    %% Un box subit 0 à N locations, une location concerne 1 et 1 seul box (1,1)
+    BOX ||--o{ LOCATION : "Concerner"```
+
+Une entreprise loue des box de stockage à des clients. Un box est identifié par un numéro unique et possède une capacité en $m^3$.L'entreprise gère deux types de clients : les entreprises (nom de société, numéro de TVA) et les particuliers (nom, prénom, numéro de registre national). Tous les clients reçoivent un numéro de client unique dès leur inscription.On veut garder l'historique de toutes les locations : un client peut louer plusieurs box, et un box peut être loué par plusieurs clients. Un même client peut louer le même box à des dates différentes. Pour chaque location, on doit enregistrer la date de début et le tarif mensuel.
